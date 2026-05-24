@@ -41,6 +41,22 @@ android/
 
 Android only (BLE permissions and intent communication are Android-specific).
 
+**Minimum Android version:** Android 6.0 (API 23) — required for runtime Bluetooth and location permission requests. `BLUETOOTH_SCAN` and `BLUETOOTH_CONNECT` require Android 12 (API 31).
+
+## Permissions
+
+The following permissions are declared in `AndroidManifest.xml` and `app.json`. Runtime permissions (`BLUETOOTH_SCAN`, `BLUETOOTH_CONNECT`, location) are requested by the app on first use.
+
+| Permission | Purpose |
+|---|---|
+| `BLUETOOTH` | Legacy BLE access (pre-Android 12) |
+| `BLUETOOTH_ADMIN` | Legacy scan/connect control (pre-Android 12) |
+| `BLUETOOTH_SCAN` | Scan for nearby BLE/Classic devices (Android 12+) |
+| `BLUETOOTH_CONNECT` | Connect to paired/discovered devices (Android 12+) |
+| `ACCESS_FINE_LOCATION` | Required for BLE scanning (Android 6–11) |
+| `ACCESS_COARSE_LOCATION` | Coarse location fallback |
+| `BROADCAST_STICKY` | Required for intent bridge (Pavo module) |
+
 ## Purpose
 
 This project was built purely for learning — exploring how Expo and React Native handle BLE, Classic Bluetooth, and native Android interop in a single app. The patterns here (hook-based scanner/connection, buffered log store, native event bridge) can be reused or adapted in other projects.
